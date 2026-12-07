@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- New icon.
+- License changed from the Unlicense to MIT.
+
 ## 0.7.0
 
 - New optional `dateFormat` (default `yyyy-mm-dd`, e.g. `dd/mm/yyyy`) and `firstDayOfWeek` (default `monday`) keys in `kanban.json`. Dates on cards and in the task dialog use the format; the due date field now has its own calendar that starts the week on the chosen day. Dates are still stored as `yyyy-mm-dd`.

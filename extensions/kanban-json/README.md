@@ -81,4 +81,4 @@ Dialogs can also be dismissed by clicking outside them.
 
 ## License
 
-Public domain ([Unlicense](LICENSE)).
+[MIT](LICENSE).

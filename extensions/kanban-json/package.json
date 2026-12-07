@@ -5,7 +5,7 @@
   "version": "0.7.0",
   "publisher": "pasta0126",
   "icon": "icon.png",
-  "license": "Unlicense",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/pasta0126/Code-Extensions.git",
