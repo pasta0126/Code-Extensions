@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!-- Source of banner.png (1280x560). Render with headless Chrome; see ../../../AGENTS.md («Imágenes»). -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1280px; height: 560px; overflow: hidden; }
+  body {
+    background: radial-gradient(circle at 80% 20%, #2A3F75 0%, transparent 50%),
+                linear-gradient(135deg, #1E2F5A 0%, #0E1730 100%);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: #F4F6FB; position: relative;
+  }
+  .frame { position: absolute; inset: 24px; border: 2px solid rgba(226,178,76,.35); border-radius: 40px; }
+  .intro { position: absolute; left: 84px; top: 84px; width: 440px; }
+  .intro img { width: 112px; height: 112px; margin-left: -8px; }
+  h1 { margin: 18px 0 10px; font-size: 60px; font-weight: 800; letter-spacing: -.02em; }
+  .tag { margin: 0 0 26px; font-size: 25px; line-height: 1.35; color: #C9D4EC; }
+  ul { margin: 0; padding: 0; list-style: none; font-size: 20px; color: #C9D4EC; }
+  li { margin: 0 0 10px; padding-left: 26px; position: relative; }
+  li::before { content: ""; position: absolute; left: 0; top: 8px; width: 10px; height: 10px; border-radius: 3px; background: #E2B24C; }
+
+  /* JSON peeking behind the board */
+  .json {
+    position: absolute; left: 600px; top: 64px; width: 560px; height: 420px; box-sizing: border-box;
+    padding: 22px 26px; border-radius: 18px; background: #0B1226; border: 1px solid rgba(201,212,236,.12);
+    font: 15px/1.6 ui-monospace, "SF Mono", Menlo, monospace; color: #7F8DB0; transform: rotate(-3deg);
+  }
+  .json .k { color: #9FB3E6; } .json .s { color: #E2B24C; }
+
+  /* Board mock */
+  .board {
+    position: absolute; left: 650px; top: 112px; width: 560px; box-sizing: border-box;
+    padding: 18px; border-radius: 18px; background: #16224A; border: 1px solid rgba(201,212,236,.18);
+    box-shadow: 0 24px 60px rgba(0,0,0,.45); display: flex; gap: 14px;
+  }
+  .col { flex: 1; background: rgba(255,255,255,.06); border-radius: 12px; padding: 12px 10px; min-height: 300px; }
+  .col h3 { margin: 0 0 10px 4px; font-size: 14px; font-weight: 700; color: #C9D4EC; text-transform: uppercase; letter-spacing: .06em; }
+  .col h3 span { color: #7F8DB0; font-weight: 500; margin-left: 4px; }
+  .card {
+    background: #F4F6FB; color: #1B2540; border-radius: 8px; padding: 9px 10px 9px 14px; margin-bottom: 9px;
+    font-size: 13.5px; font-weight: 600; line-height: 1.3; position: relative; overflow: hidden;
+  }
+  .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--p); }
+  .meta { display: flex; gap: 6px; margin-top: 7px; font-size: 11px; font-weight: 600; }
+  .chip { padding: 2px 7px; border-radius: 99px; background: #E4E9F5; color: #4A5678; }
+  .chip.high { background: #FBE3E5; color: #C2303D; }
+  .chip.med { background: #FDF0D5; color: #A86B00; }
+  .drag { transform: rotate(4deg) translate(8px, -4px); box-shadow: 0 14px 28px rgba(0,0,0,.4); outline: 3px solid #E2B24C; }
+</style>
+</head>
+<body>
+  <div class="frame"></div>
+
+  <div class="intro">
+    <img src="../icon.svg" alt="">
+    <h1>Kanban JSON</h1>
+    <p class="tag">A Kanban board inside VS Code, stored in a plain <code>kanban.json</code>.</p>
+    <ul>
+      <li>Drag &amp; drop cards between columns</li>
+      <li>Projects, priorities and due dates</li>
+      <li>Version it in git. No accounts, no services</li>
+    </ul>
+  </div>
+
+  <div class="json"><span class="k">"board"</span>: <span class="s">"Website relaunch"</span>,<br>
+<span class="k">"columns"</span>: [<br>
+&nbsp;&nbsp;{ <span class="k">"id"</span>: <span class="s">"todo"</span>, <span class="k">"name"</span>: <span class="s">"To do"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"tasks"</span>: [<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ <span class="k">"id"</span>: <span class="s">"WEB-12"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"title"</span>: <span class="s">"Design pricing page"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"priority"</span>: <span class="s">"high"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"project"</span>: <span class="s">"site"</span> },<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...</div>
+
+  <div class="board">
+    <div class="col">
+      <h3>To do <span>3</span></h3>
+      <div class="card" style="--p:#3B82F6">Design pricing page<div class="meta"><span class="chip high">High</span><span class="chip">Site</span></div></div>
+      <div class="card" style="--p:#F59E0B">Write launch post<div class="meta"><span class="chip">Low</span><span class="chip">Blog</span></div></div>
+      <div class="card" style="--p:#10B981">Set up analytics<div class="meta"><span class="chip med">Medium</span></div></div>
+    </div>
+    <div class="col">
+      <h3>In progress <span>2</span></h3>
+      <div class="card" style="--p:#3B82F6">New landing hero<div class="meta"><span class="chip med">Medium</span><span class="chip">Site</span></div></div>
+      <div class="card drag" style="--p:#8B5CF6">Migrate docs<div class="meta"><span class="chip high">High</span><span class="chip">Dec 12</span></div></div>
+    </div>
+    <div class="col">
+      <h3>Done <span>1</span></h3>
+      <div class="card" style="--p:#F59E0B">Pick a domain<div class="meta"><span class="chip">Low</span></div></div>
+    </div>
+  </div>
+</body>
+</html>
