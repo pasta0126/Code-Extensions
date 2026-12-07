@@ -26,12 +26,18 @@ Desarrollo dirigido por especificaciones. Antes de escribir código para una fun
 1. Crea la carpeta `extensions/<nombre>/` con su propio `package.json`, `tsconfig.json`, `esbuild.mjs`, `src/`, `test/` y `README.md`.
 2. Añade `extensions/<nombre>/AGENTS.md` (y `extensions/<nombre>/CLAUDE.md` con `@AGENTS.md`).
 3. Añade su configuración de F5 en `.vscode/launch.json` y `.vscode/tasks.json` (con `--extensionDevelopmentPath=${workspaceFolder}/extensions/<nombre>`).
-4. Regístrala en la tabla de arriba y en el `README.md` raíz (fila en la tabla y sección propia, orientada a usuarios, con su banner `extensions/<nombre>/images/banner.png`); añádela como mosaico en `assets/banner.html` (sustituyendo un hueco «+») y regenera los PNG.
-5. Crea su cambio inicial con `/opsx:propose`, con los specs bajo `specs/<nombre>/`.
+4. Dale su propio estilo visual (icono y gama de colores) y crea su banner `extensions/<nombre>/images/banner.html` → `banner.png` (ver «Imágenes»).
+5. Regístrala en la tabla de arriba y en el `README.md` raíz: fila en la tabla y sección propia, orientada a usuarios, con su banner.
+6. Crea su cambio inicial con `/opsx:propose`, con los specs bajo `specs/<nombre>/`.
 
 ## Imágenes
 
-Paleta común, tomada del icono oficial (el infinito, `extensions/kanban-json/icon.png`): azul marino `#06112E`/`#1F253B`, pizarra `#434D6B`, dorado `#CE9A61`→`#F8D69B`, crema `#FDEFC8`. Los PNG se generan desde sus fuentes HTML con Chrome headless (ejecutar en la raíz):
+Cada pieza tiene su propio estilo:
+
+- **Repo (Code Extensions)**: banner genérico, solo título, sin referencias a extensiones concretas. Fondo pizarra `#151B2E`→`#0A0D17`, acento azul-violeta `#7C9CFF`→`#A78BFA`, texto `#E8ECF8`.
+- **Cada extensión**: su icono y su gama de colores, usados en su banner. Kanban JSON usa los del icono del infinito: azul marino `#06112E`/`#1F253B`, pizarra `#434D6B`, dorado `#CE9A61`→`#F8D69B`, crema `#FDEFC8`.
+
+Los PNG se generan desde sus fuentes HTML con Chrome headless (ejecutar en la raíz):
 
 ```bash
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -39,7 +45,7 @@ CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 "$CHROME" --headless=new --hide-scrollbars --allow-file-access-from-files --window-size=1280,560 \
   --screenshot="$PWD/extensions/<nombre>/images/banner.png" "file://$PWD/extensions/<nombre>/images/banner.html"
 # Banner del repo (1280×640, sirve también como social preview de GitHub)
-"$CHROME" --headless=new --hide-scrollbars --allow-file-access-from-files --window-size=1280,640 \
+"$CHROME" --headless=new --hide-scrollbars --window-size=1280,640 \
   --screenshot="$PWD/assets/banner.png" "file://$PWD/assets/banner.html"
 ```
 
