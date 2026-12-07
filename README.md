@@ -6,7 +6,7 @@
 
 A collection of small, focused extensions for [Visual Studio Code](https://code.visualstudio.com/).
 
-Each extension solves one problem and keeps its data in plain files inside your workspace: nothing to sign up for, no external services, and everything can be reviewed and versioned in git like the rest of your code.
+Each extension does one thing well and keeps your data in plain files inside your workspace: nothing to sign up for, no external services, and everything can be versioned in git along with your code.
 
 | | Extension | What it does | Install |
 |---|---|---|---|
@@ -60,36 +60,9 @@ The full file format (priorities, projects, dates) is documented in the [extensi
 
 ---
 
-## Repository layout
+## Feedback
 
-```
-extensions/<name>/   One folder per extension, fully self-contained (package.json, src, tests, README)
-openspec/            Specs and change proposals, grouped by extension
-assets/              Shared branding: repository banner and icon template
-```
-
-## Development
-
-Requirements: [Node.js](https://nodejs.org/) (current LTS) and VS Code 1.90 or later.
-
-Every extension is independent; run npm commands from its folder:
-
-```bash
-cd extensions/kanban-json
-npm install
-npm test            # unit tests (vitest)
-npm run typecheck   # TypeScript checks
-npm run build       # bundle with esbuild
-npm run package     # build a .vsix
-```
-
-To try an extension, open the repository root in VS Code, press **F5** and pick its launch configuration. A new VS Code window opens with the extension loaded.
-
-Development is spec-driven with [OpenSpec](https://github.com/Fission-AI/OpenSpec): every new feature or behavior change starts as a proposal in `openspec/changes/` before any code is written. Instructions for coding agents are in [`AGENTS.md`](AGENTS.md).
-
-### Branding
-
-All extensions share one visual style: a navy tile with a gold frame and a glyph that describes the extension. New icons start from [`assets/icon-template.svg`](assets/icon-template.svg), and each extension gets its own banner (`extensions/<name>/images/banner.png`) and a section in this README.
+Found a bug or have an idea? [Open an issue](https://github.com/pasta0126/Code-Extensions/issues). If an extension is useful to you, a rating on the Marketplace helps others find it.
 
 ## License
 

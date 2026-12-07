@@ -2,7 +2,6 @@
 
 ## Unreleased
 
-- New icon.
 - License changed from the Unlicense to MIT.
 
 ## 0.7.0
